@@ -9,12 +9,13 @@ from db import SessionLocal, init_db
 from gpt import list_ollama_models
 from logstream import log
 from repository import create_job, get_job, list_job_events, request_cancel
-from utils import ENV_FILE, SONGS_DIR, check_env_vars, clean_dir
+from utils import ENV_FILE, SONGS_DIR, check_env_vars, clean_dir, ensure_output_dir
 
 
 load_dotenv(ENV_FILE)
 check_env_vars()
 init_db()
+ensure_output_dir()
 
 app = Flask(__name__)
 CORS(app)

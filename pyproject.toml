@@ -1,7 +1,7 @@
 [project]
 name = "moneyprinter"
 version = "1.0.0"
-description = "Automate the creation of YouTube Shorts by providing a video topic."
+description = "Automate the creation of YouTube Shorts & Story videos by providing a topic."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -11,18 +11,15 @@ dependencies = [
     "termcolor==2.4.0",
     "flask==3.0.0",
     "flask-cors==4.0.0",
-    "playsound==1.2.2",
     "pillow==9.5.0",
     "python-dotenv==1.0.0",
     "srt-equalizer==0.1.8",
     "platformdirs==4.1.0",
-    "assemblyai",
     "brotli",
-    "google-api-python-client",
-    "oauth2client",
     "sqlalchemy==2.0.36",
-    "psycopg[binary]==3.2.3",
     "gtts==2.5.4",
+    "google-auth-oauthlib==1.2.1",
+    "google-api-python-client==2.145.0",
 ]
 
 [dependency-groups]

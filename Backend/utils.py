@@ -15,11 +15,26 @@ TEMP_DIR = PROJECT_ROOT / "temp"
 SUBTITLES_DIR = PROJECT_ROOT / "subtitles"
 SONGS_DIR = PROJECT_ROOT / "Songs"
 FONTS_DIR = PROJECT_ROOT / "fonts"
+OUTPUT_DIR = PROJECT_ROOT / "output"  # Final generated videos
 ENV_FILE = PROJECT_ROOT / ".env"
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+
+def ensure_output_dir() -> None:
+    """
+    Ensures output directory exists for storing generated videos.
+
+    Returns:
+        None
+    """
+    try:
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        logger.info(colored(f"Output directory ready: {OUTPUT_DIR}", "green"))
+    except Exception as e:
+        logger.error(f"Error creating output directory: {str(e)}")
 
 
 def clean_dir(path: str) -> None:

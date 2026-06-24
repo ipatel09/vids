@@ -724,7 +724,7 @@
         <h1 class="title">
           MoneyPrinter<span class="title-emoji"> 💸</span>
         </h1>
-        <p class="subtitle">Automate YouTube Shorts & Instagram Reels with AI</p>
+        <p class="subtitle">Automate YouTube Shorts &amp; Story videos with AI</p>
       </header>
 
       <div class="card">
@@ -738,6 +738,15 @@
             rows="3"
             placeholder="What should the video be about?"
           ></textarea>
+        </div>
+
+        <!-- Video Type -->
+        <div class="form-group" style="margin-top: 16px;">
+          <label for="videoType" class="label">Video Type</label>
+          <select id="videoType" name="videoType" class="form-select">
+            <option value="shorts">🎬 Shorts — Quick, punchy, 30–60s</option>
+            <option value="story">📖 Story — Cinematic narrative, 60–90s</option>
+          </select>
         </div>
 
         <div class="divider"></div>
@@ -873,27 +882,9 @@
                 </div>
               </div>
 
-              <!-- Songs Folder -->
-              <div class="form-group">
-                <label for="songFiles" class="label"
-                  >Songs Folder
-                  <span class="label-hint"
-                    >&mdash; select a folder with MP3 files</span
-                  ></label
-                >
-                <input
-                  type="file"
-                  id="songFiles"
-                  name="songFiles"
-                  class="form-input"
-                  accept=".mp3"
-                  webkitdirectory
-                />
-              </div>
-
               <!-- Custom Prompt -->
               <div class="form-group">
-                <label for="customPrompt" class="label">Custom Prompt</label>
+                <label for="customPrompt" class="label">Custom Prompt <span class="label-hint">&mdash; override the default AI prompt</span></label>
                 <textarea
                   id="customPrompt"
                   name="customPrompt"
@@ -914,19 +905,7 @@
                   <span class="toggle-track">
                     <span class="toggle-thumb"></span>
                   </span>
-                  <span class="toggle-text">Upload to YouTube</span>
-                </label>
-
-                <label class="toggle">
-                  <input
-                    type="checkbox"
-                    id="instagramUploadToggle"
-                    name="instagramUploadToggle"
-                  />
-                  <span class="toggle-track">
-                    <span class="toggle-thumb"></span>
-                  </span>
-                  <span class="toggle-text">Upload to Instagram</span>
+                  <span class="toggle-text">Auto-upload to YouTube</span>
                 </label>
 
                 <label class="toggle">
@@ -938,19 +917,7 @@
                   <span class="toggle-track">
                     <span class="toggle-thumb"></span>
                   </span>
-                  <span class="toggle-text">Use Music</span>
-                </label>
-
-                <label class="toggle">
-                  <input
-                    type="checkbox"
-                    id="reuseChoicesToggle"
-                    name="reuseChoicesToggle"
-                  />
-                  <span class="toggle-track">
-                    <span class="toggle-thumb"></span>
-                  </span>
-                  <span class="toggle-text">Reuse Choices</span>
+                  <span class="toggle-text">Background Music</span>
                 </label>
               </div>
             </div>

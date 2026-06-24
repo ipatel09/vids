@@ -140,12 +140,7 @@ def tts(
 
         log(f"[+] Audio file saved successfully as '{filename}'", "success")
         
-        if play_sound:
-            try:
-                from playsound import playsound
-                playsound(filename)
-            except ImportError:
-                log("[!] playsound not available for audio playback", "warning")
+        # play_sound is not supported in server mode
 
     except Exception as e:
         log(f"[-] An error occurred during TTS: {e}", "error")

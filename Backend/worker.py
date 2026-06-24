@@ -12,7 +12,7 @@ from repository import (
     mark_completed,
     mark_failed,
 )
-from utils import ENV_FILE, SUBTITLES_DIR, TEMP_DIR, check_env_vars, clean_dir
+from utils import ENV_FILE, SUBTITLES_DIR, TEMP_DIR, OUTPUT_DIR, check_env_vars, clean_dir, ensure_output_dir
 
 
 POLL_SECONDS = 1.0
@@ -66,6 +66,7 @@ def main() -> None:
     load_dotenv(ENV_FILE)
     check_env_vars()
     init_db()
+    ensure_output_dir()
 
     while True:
         processed = process_next_job()

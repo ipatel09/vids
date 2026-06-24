@@ -1,29 +1,38 @@
-# MoneyPrinter
+# MoneyPrinter 💸
 
-Automated AI video generator for YouTube Shorts. Enter a topic, get a complete 9:16 vertical video with AI script, stock footage, voiceover, and subtitles.
+Enter a topic → get a complete AI-generated vertical video (Shorts or Story style), with script, stock footage, voiceover, and subtitles. Optional auto-upload to YouTube.
 
-Uses **Ollama** for local AI, **gTTS** for voice (free), and **Pexels** for stock footage. Everything runs locally—no external AI API costs.
+100% free. Runs locally. No paid APIs.
 
 ---
 
-## Quick Setup (5 mins)
+## What It Does
 
-### 1. Prerequisites
-
-Install these first:
-- **Python** `>=3.11` — [python.org](https://www.python.org/)
-- **uv** — `curl -LsSf https://astral.sh/uv/install.sh | sh`
-- **FFmpeg** — `brew install ffmpeg` (macOS) or `apt install ffmpeg` (Linux)
-- **ImageMagick** — `brew install imagemagick`
-- **Ollama** — [ollama.com](https://ollama.com/)
-
-Verify:
-```bash
-python3 --version   # >= 3.11
-ffmpeg -version     # should show version
-magick -version     # ImageMagick version
-ollama --version    # Ollama version
 ```
+Topic → AI Script (Ollama) → Stock Footage (Pexels) → Voiceover (gTTS) → Subtitles → output.mp4
+                                                                              ↓
+                                                                    YouTube (optional, free OAuth)
+```
+
+**Two video modes:**
+- **Shorts** — Punchy 30–60s content, straight to the point
+- **Story** — Cinematic narrative, 60–90s with storytelling structure
+
+---
+
+## Setup (5 minutes)
+
+### 1. Install Prerequisites
+
+```bash
+brew install ffmpeg imagemagick   # macOS
+# or: apt install ffmpeg imagemagick  (Linux)
+```
+
+Also install:
+- **Python ≥ 3.11** — [python.org](https://www.python.org/)
+- **uv** — `curl -LsSf https://astral.sh/uv/install.sh | sh`
+- **Ollama** — [ollama.com](https://ollama.com/)
 
 ### 2. Clone & Install
 
@@ -33,73 +42,77 @@ cd MoneyPrinter
 uv sync
 ```
 
-### 3. Get Pexels API Key
+### 3. Configure
 
-1. Go to [pexels.com/api](https://www.pexels.com/api/)
-2. Sign up and copy your API key
-3. Create `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-4. Edit `.env` and paste:
-   ```
-   PEXELS_API_KEY="your-api-key-here"
-   ```
+```bash
+cp .env.example .env
+```
 
-### 4. Start Ollama Model
+Edit `.env` and set your Pexels API key:
+```
+PEXELS_API_KEY="your-key-here"
+```
+
+Get a free key at [pexels.com/api](https://www.pexels.com/api/).
+
+### 4. Pull an Ollama Model
 
 ```bash
 ollama serve
 # In another terminal:
-ollama pull llama3.1:8b
+ollama pull llama3.2:3b
 ```
 
 ---
 
-## Run It
+## Run
 
-Open **3 terminals** and run these commands:
+Open **3 terminals**:
 
-**Terminal 1 — Backend API:**
 ```bash
+# Terminal 1 — Backend API
 uv run python Backend/main.py
-```
-(API runs on `http://localhost:8080`)
 
-**Terminal 2 — Worker:**
-```bash
+# Terminal 2 — Worker (processes video jobs)
 uv run python Backend/worker.py
-```
 
-**Terminal 3 — Frontend:**
-```bash
+# Terminal 3 — Frontend
 python3 -m http.server 3000 --directory Frontend
 ```
 
-Then open your browser: **`http://localhost:3000`**
+Open: **http://localhost:3000**
 
 ---
 
-## How to Use
+## YouTube Auto-Upload (Optional, Free)
 
-1. Enter a **video topic** (e.g., "Top 5 productivity hacks")
-2. Click **Advanced Options** to pick Ollama model and voice
-3. Choose **voice language** (English, Hindi, Tamil, etc.)
-4. Click **Generate** 
-5. Wait for video to process
-6. Find your video as `output.mp4` in the project root
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a project → Enable **YouTube Data API v3**
+3. Create OAuth 2.0 credentials → Download as `client_secret.json`
+4. Place `client_secret.json` in the `Backend/` folder
+5. Enable the **Upload to YouTube** toggle in the UI
+
+First run will open a browser for authorization. Token saved to `Backend/youtube_token.json` — you won't need to re-authorize.
+
+Videos upload as **private** by default.
 
 ---
 
-## Available Voices
+## Voices
 
-- English (US): `en`
-- English (India): `en-in`
-- Hindi: `hi`
-- Bengali: `bn`
-- Tamil: `ta`
-- Telugu: `te`
-- And more...
+| Code | Language |
+|------|----------|
+| `en` | English (US) |
+| `en-in` | English (India) |
+| `hi` | Hindi |
+| `bn` | Bengali |
+| `ta` | Tamil |
+| `te` | Telugu |
+| `mr` | Marathi |
+| `gu` | Gujarati |
+| `kn` | Kannada |
+| `ml` | Malayalam |
+| `pa` | Punjabi |
 
 ---
 
@@ -107,23 +120,15 @@ Then open your browser: **`http://localhost:3000`**
 
 | Issue | Fix |
 |-------|-----|
-| `ModuleNotFoundError` | Run `uv sync` again |
-| `PEXELS_API_KEY missing` | Set it in `.env` file |
-| ImageMagick not found | Install with `brew install imagemagick` |
-| Ollama models don't load | Make sure `ollama serve` is running |
-| Port 8080 already in use | Change port in `Backend/main.py` |
+| `ModuleNotFoundError` | Run `uv sync` |
+| `PEXELS_API_KEY missing` | Set it in `.env` |
+| ImageMagick not found | `brew install imagemagick` |
+| Ollama not responding | Run `ollama serve` |
+| Port 8080 in use | Change port in `Backend/main.py` |
+| YouTube upload fails | Ensure `Backend/client_secret.json` exists |
 
 ---
 
-## What It Does
+## Output
 
-```
-Input (topic) → AI Script Generation (Ollama)
-              → Stock Video Search (Pexels)
-              → Voice Generation (gTTS)
-              → Subtitle Creation
-              → Video Composition
-              → Output: output.mp4
-```
-
-
+Generated videos are saved to the `output/` folder as `output.mp4`.
